@@ -4,7 +4,7 @@
   flake.nixosConfigurations.ha-monitor = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.modules.nixos; [
       # Hardware Configuration
-      # ./_hardware-configuration.nix
+      ./_hardware-configuration.nix
 
       # User Modules
       ha-monitor-core
@@ -16,7 +16,10 @@
       core
     ];
 
+    nix.settings.trusted-users = [ "@wheel" ];
+
     services.displayManager.noctalia-greeter.enable = lib.mkForce false;
+
     # System Version
     system.stateVersion = "26.05";
 
@@ -36,6 +39,10 @@
       enable = true;
       user = "home";
       program = "${pkgs.firefox}/bin/firefox --kiosk 192.168.1.252:8123";
+      extraArguments = [
+        "-m"
+        "last"
+      ];
     };
 
     users.users.home = {
@@ -43,8 +50,12 @@
       initialPassword = "password";
       extraGroups = [
         "networkmanager"
+        "wheel"
       ];
     };
+
+    # SSH
+    services.openssh.enable = true;
 
     # Bootloader
     boot.loader.systemd-boot.enable = true;

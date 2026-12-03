@@ -14,11 +14,12 @@
       };
       oh-my-zsh = {
         enable = true;
+        custom = "${../dotfiles/ohmyzsh}";
         plugins = [
           "git"
           "fzf"
         ];
-        theme = "philips";
+        theme = "moc";
       };
     };
   };

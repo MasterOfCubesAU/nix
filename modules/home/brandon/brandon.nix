@@ -77,22 +77,45 @@
 
   };
 
-  flake.modules.homeManager."users/brandon" = { config, ... }: {
-    # Home State Version
-    home.stateVersion = "26.05";
+  flake.modules.homeManager."users/brandon" =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      # Home State Version
+      home.stateVersion = "26.05";
 
-    sops = {
-      age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
-      defaultSopsFile = ./secrets.yaml;
-      secrets = {
-        "smb/brandon" = { };
+      sops = {
+        age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
+        defaultSopsFile = ./secrets.yaml;
+        secrets = {
+          "smb/brandon" = { };
+        };
+        templates = {
+          "smb/brandon".content = ''
+            username=brandon
+            password=${config.sops.placeholder."smb/brandon"}
+          '';
+        };
       };
-      templates = {
-        "smb/brandon".content = ''
-          username=brandon
-          password=${config.sops.placeholder."smb/brandon"}
-        '';
+
+      programs.steam.config = {
+        enable = true;
+        apps."620" = {
+          wrappers = [
+            (lib.getExe pkgs.gamescope)
+            "-W"
+            "2560"
+            "-H"
+            "1440"
+            "-r"
+            "180"
+            "--"
+          ];
+        };
       };
     };
-  };
 }

@@ -55,7 +55,7 @@
     };
 
     # Ableton
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages = [
       inputs.ableton-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };

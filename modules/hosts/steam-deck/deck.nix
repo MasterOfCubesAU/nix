@@ -81,6 +81,9 @@
     # Home State Version
     home.stateVersion = "26.05";
 
+    # Enable steam CEF
+    home.file.".steam/steam/.cef-enable-remote-debugging".text = "";
+
     # Steam Apps
     programs.steam.config = {
       enable = true;

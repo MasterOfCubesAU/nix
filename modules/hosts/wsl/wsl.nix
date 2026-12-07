@@ -14,7 +14,7 @@
     ];
   };
 
-  flake.modules.nixos.wsl-core = {
+  flake.modules.nixos.wsl-core = { pkgs, ... }: {
     imports = with self.modules.nixos; [ core ];
 
     # Networking
@@ -27,6 +27,8 @@
       ssh-agent.enable = true;
     };
 
+    users.defaultUserShell = pkgs.zsh;
+    programs.zsh.enable = true;
     system.stateVersion = "25.05";
   };
 }

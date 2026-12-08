@@ -45,6 +45,7 @@
     # Networking
     networking.hostName = "tesseract";
 
+    services.sshd.enable = true;
     # Greeter
     services.displayManager.noctalia-greeter = {
       settings = {

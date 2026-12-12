@@ -50,6 +50,12 @@
 
     # Ableton
     ableton-linux.url = "github:shibco/ableton-linux";
+
+    # Disko
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

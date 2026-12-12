@@ -28,6 +28,7 @@
         "wheel"
         "audio"
         "rkit"
+        "podman"
       ];
     };
 
@@ -43,6 +44,13 @@
       trusted-users = [
         "@wheel"
       ];
+    };
+
+    # Podman
+    virtualisation.podman = {
+      enable = true;
+      dockerCompat = true;
+      defaultNetwork.settings.dns_enabled = true;
     };
 
     # SMB
@@ -101,6 +109,8 @@
           '';
         };
       };
+
+      home.packages = with pkgs; [ podman-compose ];
 
       programs.steam.config = {
         enable = true;

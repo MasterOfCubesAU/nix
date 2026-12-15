@@ -33,7 +33,7 @@ bindsym $mod+Shift+Return exec alacritty --working-directory="$(ycwd $(swaymsg -
 bindsym $mod+Return exec "alacritty"
 
 # File Explorer
-bindsym $mod+Shift+f exec "thunar"
+bindsym $mod+Shift+f exec "nautilus"
 
 # Brave
 bindsym $mod+b exec "brave"

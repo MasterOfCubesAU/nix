@@ -65,6 +65,10 @@
         "_netdev"
       ];
     };
+
+    services.gvfs.enable = true;
+    services.udisks2.enable = true;
+
   };
 
   flake.modules.darwin."users/brandon" = {
@@ -110,8 +114,18 @@
         };
       };
 
-      home.packages = with pkgs; [ podman-compose ];
-
+      home.packages = with pkgs; [
+        podman-compose
+        nautilus
+      ];
+      services.udiskie = {
+        enable = true;
+        settings = {
+          program_options = {
+            file_manager = "${lib.getExe pkgs.nautilus}/bin/nautilus";
+          };
+        };
+      };
       programs.steam.config = {
         enable = true;
         apps."620" = {

@@ -53,7 +53,8 @@ vim.lsp.config.roslyn_ls = {}
 vim.lsp.enable("roslyn_ls")
 vim.lsp.config.dafny = {}
 vim.lsp.enable("dafny")
-
+vim.lsp.config.bashls = {}
+vim.lsp.enable("bashls")
 -- Setup Lua LSP for neovim dev
 vim.lsp.config.lua_ls = {
   on_init = function(client)

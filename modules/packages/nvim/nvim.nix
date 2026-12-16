@@ -56,6 +56,10 @@
               rustfmt
               # JS
               typescript-language-server
+              # Bash
+              bash-language-server
+              shellcheck
+              shfmt
             ]
             ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.wl-clipboard
           )}"
@@ -106,6 +110,7 @@
             c_sharp
             caddy
             nginx
+            bash
           ]);
       };
     };

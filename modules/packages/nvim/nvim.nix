@@ -87,6 +87,7 @@
             lualine-nvim
             neocord
             oxocarbon-nvim
+            markdown-preview-nvim
           ]
           ++ (with pkgs.vimPlugins.nvim-treesitter-parsers; [
             lua

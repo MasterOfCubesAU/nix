@@ -1,0 +1,2 @@
+# Bind autosuggest accept binding to Ctrl+Space
+bindkey '^ ' autosuggest-accept

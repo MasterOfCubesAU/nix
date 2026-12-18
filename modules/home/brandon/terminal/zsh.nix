@@ -5,7 +5,11 @@
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
       history.size = 10000;
-      initContent = "source ${../dotfiles/zshrc/cse}; source ${../dotfiles/zshrc/vim-mode}";
+      initContent = ''
+        source ${../dotfiles/zshrc/cse};
+        source ${../dotfiles/zshrc/vim-mode}
+        source ${../dotfiles/zshrc/zsh-autocomplete}
+      '';
       shellAliases = {
         k = "kubectl";
         kn = "kubens";

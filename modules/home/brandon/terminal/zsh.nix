@@ -15,6 +15,7 @@
         kn = "kubens";
         ns = "nix search nixpkgs";
         nsh = "nix-shell -p";
+        ls = "eza";
       };
       oh-my-zsh = {
         enable = true;

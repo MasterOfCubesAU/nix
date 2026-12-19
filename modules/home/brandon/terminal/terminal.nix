@@ -6,6 +6,7 @@
       fzf
       nvim
       zsh
+      eza
     ];
   };
 }

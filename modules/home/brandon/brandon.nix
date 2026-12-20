@@ -116,8 +116,8 @@
 
       home.packages = with pkgs; [
         podman-compose
-        nautilus
       ];
+
       services.udiskie = {
         enable = true;
         settings = {

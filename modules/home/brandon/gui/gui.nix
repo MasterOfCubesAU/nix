@@ -24,6 +24,7 @@
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           crosspipe
           davinci-resolve
+          nautilus
         ];
     };
 }

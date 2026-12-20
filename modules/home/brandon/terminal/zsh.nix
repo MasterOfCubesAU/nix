@@ -16,6 +16,7 @@
         ns = "nix search nixpkgs";
         nsh = "nix-shell -p";
         ls = "eza";
+        n = "nvim";
       };
       oh-my-zsh = {
         enable = true;

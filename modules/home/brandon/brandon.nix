@@ -127,7 +127,20 @@
         };
       };
       programs.steam.config = {
+        desktopEntries.enable = true;
         enable = true;
+        apps."264710" = {
+          wrappers = [
+            (lib.getExe pkgs.gamescope)
+            "-W"
+            "3440"
+            "-H"
+            "1440"
+            "-r"
+            "180"
+            "--"
+          ];
+        };
         apps."620" = {
           wrappers = [
             (lib.getExe pkgs.gamescope)

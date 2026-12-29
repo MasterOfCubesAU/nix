@@ -29,6 +29,7 @@
         "audio"
         "rkit"
         "podman"
+        "dialout"
       ];
     };
 

@@ -128,9 +128,8 @@
         };
       };
       programs.steam.config = {
-        desktopEntries.enable = true;
         enable = true;
-        apps."264710" = {
+        apps = lib.genAttrs [ "264710" "620" "252950" ] (_: {
           wrappers = [
             (lib.getExe pkgs.gamescope)
             "-W"
@@ -141,19 +140,7 @@
             "180"
             "--"
           ];
-        };
-        apps."620" = {
-          wrappers = [
-            (lib.getExe pkgs.gamescope)
-            "-W"
-            "2560"
-            "-H"
-            "1440"
-            "-r"
-            "180"
-            "--"
-          ];
-        };
+        });
       };
     };
 }

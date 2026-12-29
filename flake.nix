@@ -49,7 +49,7 @@
     };
 
     # Ableton
-    ableton-linux.url = "github:shibco/ableton-linux";
+    ableton-linux.url = "github:shibco/ableton-linux/1b1f596d17bb86675117f2ec315acd21b143e88c";
   };
 
   outputs =

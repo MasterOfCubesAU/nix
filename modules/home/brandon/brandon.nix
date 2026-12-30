@@ -122,7 +122,7 @@
         enable = true;
         settings = {
           program_options = {
-            file_manager = "${lib.getExe pkgs.nautilus}/bin/nautilus";
+            file_manager = lib.getExe pkgs.nautilus;
           };
         };
       };

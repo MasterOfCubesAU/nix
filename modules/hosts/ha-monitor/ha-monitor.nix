@@ -38,7 +38,7 @@
     services.cage = {
       enable = true;
       user = "home";
-      program = "${pkgs.firefox}/bin/firefox --kiosk 192.168.1.252:8123";
+      program = "${lib.getExe pkgs.firefox} --kiosk 192.168.1.252:8123";
       extraArguments = [
         "-m"
         "last"

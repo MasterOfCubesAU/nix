@@ -89,10 +89,10 @@
       enable = true;
       nonSteamApps = {
         "Vesktop" = {
-          target = "${lib.getExe pkgs.vesktop}";
+          target = lib.getExe pkgs.vesktop;
         };
         "YouTube" = {
-          target = "${lib.getExe pkgs.firefox}/bin/firefox --kiosk https://youtube.com";
+          target = "${lib.getExe pkgs.firefox} --kiosk https://youtube.com";
         };
       };
     };

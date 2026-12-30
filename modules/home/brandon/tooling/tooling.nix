@@ -3,8 +3,6 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        xsel
-        xclip
         kubectl
         kubectx
         unzip

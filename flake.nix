@@ -14,15 +14,22 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # Nix Darwin
-    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Mac App Util
     mac-app-util = {
       url = "github:hraban/mac-app-util";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # NixWSL
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Noctalia
     noctalia = {
@@ -31,16 +38,21 @@
     };
 
     # Rocksmith
-    nixos-rocksmith.url = "github:re1n0/nixos-rocksmith/release";
+    nixos-rocksmith = {
+      url = "github:re1n0/nixos-rocksmith/release";
+    };
 
     # Steam Config
     steam-config-nix = {
       url = "github:different-name/steam-config-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
     };
 
     # Sops
-    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Steam Deck
     jovian = {
@@ -49,7 +61,10 @@
     };
 
     # Ableton
-    ableton-linux.url = "github:shibco/ableton-linux/1b1f596d17bb86675117f2ec315acd21b143e88c";
+    ableton-linux = {
+      url = "github:shibco/ableton-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

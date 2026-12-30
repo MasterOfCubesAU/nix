@@ -27,7 +27,6 @@
         "networkmanager"
         "wheel"
         "audio"
-        "rkit"
         "podman"
         "dialout"
       ];

@@ -39,10 +39,6 @@
 
     # Nix Settings
     nix.settings = {
-      substituters = [ "https://nixos-rocksmith.cachix.org" ];
-      trusted-public-keys = [
-        "nixos-rocksmith.cachix.org-1:gg6dJg9svbP30JVrtFwkCpGVBkHbEwYswGS2VoXJ2qo="
-      ];
       trusted-users = [
         "@wheel"
       ];

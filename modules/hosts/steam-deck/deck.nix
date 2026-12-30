@@ -8,7 +8,6 @@
 
       # Flake Input modules
       inputs.jovian.nixosModules.default
-      inputs.home-manager.nixosModules.home-manager
       inputs.steam-config-nix.nixosModules.default
 
       # Users
@@ -20,7 +19,7 @@
   };
 
   flake.modules.nixos.deck-core = { lib, ... }: {
-    imports = with self.modules.nixos; [ core ];
+    imports = with self.modules.nixos; [ desktop ];
 
     # System Version
     system.stateVersion = "26.11";

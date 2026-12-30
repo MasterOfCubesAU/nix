@@ -5,9 +5,11 @@
 }:
 {
   flake.modules.nixos."users/brandon" = { config, pkgs, ... }: {
+    imports = [ self.modules.nixos.home-manager ];
     home-manager.users.brandon = {
       imports = with self.modules.homeManager; [
         self.modules.homeManager."users/brandon"
+
         inputs.sops-nix.homeManagerModules.sops
         inputs.steam-config-nix.homeModules.default
 
@@ -68,10 +70,10 @@
 
     services.gvfs.enable = true;
     services.udisks2.enable = true;
-
   };
 
   flake.modules.darwin."users/brandon" = {
+    imports = [ self.modules.darwin.home-manager ];
     home-manager.users."brandon" = {
       imports = with self.modules.homeManager; [
         inputs.mac-app-util.homeManagerModules.default
@@ -86,7 +88,6 @@
       name = "brandon";
       home = "/Users/brandon";
     };
-
   };
 
   flake.modules.homeManager."users/brandon" =

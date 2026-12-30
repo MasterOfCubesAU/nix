@@ -7,14 +7,12 @@
       allowUnfree = true;
     };
 
-    # Home Manager Global Pkgs
-    home-manager.useGlobalPkgs = true;
-
     # Nix Experimental Features
     nix.settings.experimental-features = [
       "nix-command"
       "flakes"
     ];
+
     # Fonts
     fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
   };
@@ -35,10 +33,8 @@
   };
 
   flake.modules.nixos.core = {
-    imports = with self.modules.nixos; [
+    imports = [
       self.modules.generic.core
-      audio
-      display
     ];
 
     # Virtualisation
@@ -67,26 +63,5 @@
       LC_TELEPHONE = "en_AU.UTF-8";
       LC_TIME = "en_AU.UTF-8";
     };
-
-    # Keyboard Mapping
-    services.keyd = {
-      enable = true;
-      keyboards.default = {
-        ids = [ "*" ];
-        settings.main.capslock = "esc";
-      };
-    };
-
-    # Printing
-    services.printing.enable = true;
-
-    # Tailscale
-    services.tailscale.enable = true;
-    # Bluetooth
-    hardware.bluetooth.enable = true;
-
-    # Power Management
-    services.upower.enable = true;
-    services.power-profiles-daemon.enable = true;
   };
 }

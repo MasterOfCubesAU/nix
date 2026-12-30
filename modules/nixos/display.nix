@@ -9,7 +9,6 @@
     { self', ... }: { pkgs, ... }: {
       imports = [
         inputs.noctalia.nixosModules.default
-        inputs.home-manager.nixosModules.home-manager
       ];
       home-manager.sharedModules = with self.modules.homeManager; [ display ];
       programs.sway = {

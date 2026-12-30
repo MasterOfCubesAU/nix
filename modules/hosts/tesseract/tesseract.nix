@@ -7,7 +7,6 @@
       ./_hardware-configuration.nix
 
       # Flake Input Modules
-      inputs.home-manager.nixosModules.home-manager
       inputs.nixos-rocksmith.nixosModules.default
       inputs.steam-config-nix.nixosModules.default
 
@@ -23,7 +22,7 @@
 
   flake.modules.nixos.tesseract-core = { pkgs, ... }: {
     imports = with self.modules.nixos; [
-      core
+      desktop
       nvidia
     ];
 

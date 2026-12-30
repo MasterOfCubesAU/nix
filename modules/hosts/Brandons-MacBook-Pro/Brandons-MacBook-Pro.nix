@@ -6,7 +6,6 @@
     modules = with self.modules.darwin; [
       # Flake Input Modules
       inputs.mac-app-util.darwinModules.default
-      inputs.home-manager.darwinModules.home-manager
 
       # Users
       self.modules.darwin."users/brandon"

@@ -18,8 +18,6 @@
 
     nix.settings.trusted-users = [ "@wheel" ];
 
-    services.displayManager.noctalia-greeter.enable = lib.mkForce false;
-
     # System Version
     system.stateVersion = "26.05";
 

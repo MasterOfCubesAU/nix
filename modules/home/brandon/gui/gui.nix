@@ -10,6 +10,7 @@
         noctalia
         sway
         brave
+        ableton
       ];
       home.packages =
         with pkgs;

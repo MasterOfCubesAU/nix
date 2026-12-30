@@ -53,11 +53,6 @@
         };
       };
     };
-
-    # Ableton
-    environment.systemPackages = [
-      inputs.ableton-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
   };
 
   flake.modules.homeManager.tesseract-core = {

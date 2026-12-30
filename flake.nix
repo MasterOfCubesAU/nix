@@ -65,6 +65,10 @@
       url = "github:shibco/ableton-linux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    native-access = {
+      url = "github:selimbucher/native-instruments";
+    };
   };
 
   outputs =

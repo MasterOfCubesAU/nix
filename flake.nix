@@ -66,8 +66,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Native Access
     native-access = {
       url = "github:selimbucher/native-instruments";
+    };
+
+    # Disko
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

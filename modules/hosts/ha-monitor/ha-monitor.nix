@@ -5,6 +5,7 @@
     modules = with self.modules.nixos; [
       # Hardware Configuration
       ./_hardware-configuration.nix
+      inputs.disko.nixosModules.disko
 
       # User Modules
       ha-monitor-core
@@ -14,6 +15,7 @@
   flake.modules.nixos.ha-monitor-core = { pkgs, lib, ... }: {
     imports = with self.modules.nixos; [
       core
+      disk-config
     ];
 
     nix.settings.trusted-users = [ "@wheel" ];
@@ -35,12 +37,21 @@
 
     services.cage = {
       enable = true;
+      restartIfChanged = true;
       user = "home";
       program = "${lib.getExe pkgs.firefox} --kiosk 192.168.1.252:8123";
       extraArguments = [
         "-m"
         "last"
       ];
+    };
+
+    systemd.services."cage-tty1" = {
+      serviceConfig = {
+        Restart = "always";
+        RestartSec = 2;
+      };
+      unitConfig.StartLimitIntervalSec = 0;
     };
 
     users.users.home = {

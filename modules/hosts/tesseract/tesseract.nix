@@ -43,8 +43,9 @@
 
     # Networking
     networking.hostName = "tesseract";
+    networking.interfaces.enp7s0.wakeOnLan.enable = true;
+    services.openssh.enable = true;
 
-    services.sshd.enable = true;
     # Greeter
     services.displayManager.noctalia-greeter = {
       settings = {

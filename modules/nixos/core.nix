@@ -42,6 +42,7 @@
   flake.modules.nixos.core = {
     imports = [
       self.modules.generic.core
+      self.modules.nixos.tailscale
     ];
 
     # Virtualisation

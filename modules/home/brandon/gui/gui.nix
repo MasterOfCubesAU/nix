@@ -26,6 +26,7 @@
           crosspipe
           davinci-resolve
           nautilus
+          vlc
         ];
     };
 }
